@@ -1,0 +1,153 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+main {
+  width: 100%;
+  height: 100%;
+}
+
+.accordion {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+
+.panel {
+  height: 100vh;
+  flex: 1;
+  min-width: 0; /* ← à ajouter, indispensable pour l'effet accordéon */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  color: white;
+  cursor: pointer;
+}
+
+.vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  font-size: 2rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.panel h1 {
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+
+.fullscreen-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  overflow-y: auto; /* espace pour que le titre ne soit pas collé en haut */
+}
+
+.fullscreen-content h1 {
+  font-size: clamp(3rem, 8vw, 8rem);
+}
+
+.fullscreen-content p {
+  font-size: 1.5rem;
+  margin-top: 30px;
+}
+
+.back-button {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  z-index: 100;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: white;
+  color: black;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  transform: translateX(-5px);
+}
+
+.panel-description {
+  font-size: 1.2rem;
+  max-width: 600px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.panel-cta {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: white;
+  color: black;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.panel-cta:hover {
+  transform: translateY(-2px);
+}
+
+.panel-hero {
+  flex-shrink: 0; /* ne jamais se compresser, garde ses 100vh même avec du contenu après */
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .accordion {
+    flex-direction: column;
+  }
+
+  .panel {
+    height: auto;
+    width: 100%;
+  }
+
+  .panel-hero {
+    min-height: auto;
+    height: 100%;
+  }
+
+  .vertical {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+}
